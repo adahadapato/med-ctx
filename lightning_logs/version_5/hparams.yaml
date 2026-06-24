@@ -1,0 +1,5 @@
+ce_weight: 1.0
+class_weights: null
+config: null
+dice_weight: 1.0
+num_classes: 3

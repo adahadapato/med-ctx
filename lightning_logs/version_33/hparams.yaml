@@ -1,0 +1,177 @@
+ce_weight: 0.3
+class_weights: !!python/object/apply:torch._utils._rebuild_tensor_v2
+- !!python/object/apply:torch.storage._load_from_bytes
+  - !!binary |
+    gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+    AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+    aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApGbG9hdFN0b3Jh
+    Z2UKcQFYCQAAADkwNTMzNTA1NnECWAMAAABjcHVxA0sDTnRxBFEugAJdcQBYCQAAADkwNTMzNTA1
+    NnEBYS4DAAAAAAAAAM3MzD3NzEw+AACAPw==
+- 0
+- !!python/tuple
+  - 3
+- !!python/tuple
+  - 1
+- false
+- !!python/object/apply:collections.OrderedDict
+  - []
+config: !!python/object:__main__.TrustScaleConfig
+  alternative_text_models:
+  - microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  - allenai/scibert_scivocab_uncased
+  - medicalai/ClinicalBioBERT
+  - bert-base-uncased
+  augmentations:
+    train:
+      blur:
+        blur_limit: 3
+        p: 0.1
+      gauss_noise:
+        p: 0.2
+        var_limit: !!python/tuple
+        - 10.0
+        - 50.0
+      horizontal_flip:
+        p: 0.5
+      random_brightness_contrast:
+        brightness_limit: 0.2
+        contrast_limit: 0.2
+        p: 0.2
+      resize:
+        height: &id001 !!python/tuple
+        - 128
+        - 128
+        - 48
+        width: *id001
+    val:
+      resize:
+        height: *id001
+        width: *id001
+  base_lr: 0.0001
+  batch_size: 1
+  best_model: !!python/object/apply:pathlib.PosixPath
+  - /
+  - home
+  - enobong
+  - enobong
+  - models
+  - medctx_uV15a
+  - best_model_uV15a.pth
+  best_model_calibrated: !!python/object/apply:pathlib.PosixPath
+  - /
+  - home
+  - enobong
+  - enobong
+  - models
+  - medctx_uV15a
+  - best_model_calibrated_uV15a.pth
+  cache_size: 200
+  clean_data: true
+  clinical_params:
+    num_segmentation_classes: 2
+    use_clinical_text: false
+  contrastive_temperature: 0.1
+  csv_path: null
+  data_dir: !!python/object/apply:pathlib.PosixPath
+  - /
+  - home
+  - enobong
+  - enobong
+  - data
+  - decathlon
+  decoder_lr_multiplier: 10.0
+  dim: 384
+  dropout: 0.1
+  dropout2D: 0.1
+  dropout3D_fast: 0.1
+  dropout3D_full: 0.1
+  early_stopping_min_delta: 0.0001
+  early_stopping_patience: 15
+  embed_dim: 192
+  embed_dim2D: 384
+  embed_dim3D_fast: 192
+  embed_dim3D_full: 384
+  enable_interpretability: true
+  epochs: 200
+  freeze_text_encoder: true
+  freeze_vision_encoder: false
+  gradient_clip_value: 2.0
+  image_size: *id001
+  image_size2D: 128
+  image_size3D_fast: *id001
+  image_size3D_full: &id002 !!python/tuple
+  - 128
+  - 128
+  - 64
+  img_size: *id002
+  in_channels: 1
+  in_chans: 1
+  in_chans2D: 1
+  in_chans3D_fast: 1
+  in_chans3D_full: 1
+  local_channels: 32
+  local_channels3D_fast: 32
+  local_channels3D_full: 64
+  loss_weights:
+    segmentation: 1.0
+    uncertainty: 0.05
+  max_text_length: 128
+  mlp_dim: 384
+  mlp_dim3D_fast: 384
+  mlp_dim3D_full: 1024
+  model_dir: !!python/object/apply:pathlib.PosixPath
+  - /
+  - home
+  - enobong
+  - enobong
+  - models
+  - medctx_uV15a
+  num_blocks: 4
+  num_blocks2D: 4
+  num_classes: 3
+  num_heads: 4
+  num_heads2D: 8
+  num_heads3D_fast: 4
+  num_heads3D_full: 8
+  num_heads_crossscale: 4
+  num_heads_multimodal: 4
+  num_layers: 3
+  num_layers3D_fast: 3
+  num_layers3D_full: 6
+  num_transformer_layers: 6
+  num_workers: 0
+  optimizer_amsgrad: false
+  optimizer_betas: !!python/tuple
+  - 0.9
+  - 0.999
+  optimizer_eps: 1.0e-08
+  patch_size: &id003 !!python/tuple
+  - 16
+  - 16
+  - 8
+  patch_size3D_fast: *id003
+  patch_size3D_full: *id003
+  pin_memory: false
+  preload_data: false
+  pretrained_text_model: emilyalsentzer/Bio_ClinicalBERT
+  primary_metric: val/dice_mean
+  profile: fast3d
+  scheduler_params:
+    T_0: 10
+    T_mult: 2
+    eta_min: 1.0e-07
+    last_epoch: -1
+  scheduler_type: cosine_annealing_warm_restarts
+  seed: 50
+  text_hidden_dim: 768
+  text_lr: 2.0e-05
+  uncertainty_type: aleatoric
+  unfreeze_text_at_epoch: 10
+  unfreeze_vision_at_epoch: 10
+  use_mixed_precision: true
+  use_wandb: true
+  val_frequency: 5
+  val_split: 0.2
+  wandb_project: med-ctx-decathlon-uV15a
+dice_weight: 2.0
+num_classes: 3

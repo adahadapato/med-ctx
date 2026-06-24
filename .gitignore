@@ -1,0 +1,29 @@
+# Data and Model Weights
+data/
+datasets/
+checkpoints/
+logs/
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# Python environments and cache
+venv/
+env/
+.conda/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Model weights
+*.pth
+*.pt
+
+# Weights and Biases logs
+wandb/
